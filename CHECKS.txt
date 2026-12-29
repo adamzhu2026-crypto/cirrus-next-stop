@@ -1,0 +1,48 @@
+Blender 4.5.18 LTS | EEVEE | Windows x64 / 2026-12-28
+blender -b --factory-startup --disable-autoexec 01_project/CIRRUS.blend --python-exit-code 13 -t 5 --python 01_project/verify.py -- images
+PASS 01 timeline and units
+SETTINGS PNG 16 RGB 1280 720 100 BLENDER_EEVEE_NEXT 8 Standard //..\04_render\SH01\####
+PASS 02 RGB16 and EEVEE settings
+PASS 03 self contained and keyed
+PASS 04 bound cameras vs shotlist
+PASS 05 15-bone passenger, ticket and articulated robot
+META 2044 41 55 1577 [] 0
+CATCH 160 (6.93224376525378e-06, 316) 0.7657784749026195 0.8522612301744865 0.14843520522117615 0.45330488681793213
+EXTREMES (0.0029960123356431723, 24, '.R') (1.057000042796135, 469, '.L') (1.2976387183433609, 0.5367655780858731, 408) (0.5367655780858731, 408) (1.472433078086014, 73) -2.4959777932265226e-06 1.6059998189981024
+READ [[1, 'CAM_SH01', -19.716904, 2.014, 21.235064, 1.606, 0.0, 0.0001], [181, 'CAM_SH02', -9.663494, 1.779595, 10.523045, 1.606, 0.0, 0.0001], [208, 'CAM_SH02', -7.323782, 1.404943, 7.843702, 1.601094, 0.0, 0.0001], [257, 'CAM_SH02', -3.114088, 0.797641, 2.802409, 0.661197, 0.0, 0.0001], [273, 'CAM_SH02', -1.793427, 0.736233, 1.334886, 0.285767, 0.0, 0.0001], [296, 'CAM_SH02', -0.851671, 0.736, 2e-06, 0.002196, 0.0, 0.0001], [298, 'CAM_SH02', -0.825006, 0.736, 1e-06, -0.0, 0.0, 0.0001], [312, 'CAM_SH02', -0.728355, 0.736, 2e-06, -0.0, 0.0, 0.0001], [361, 'CAM_SH03', -0.808994, 0.736, 3e-06, -0.0, 0.0, 0.0001], [405, 'CAM_SH03', -0.757738, 0.736, 4e-06, -0.0, 0.00088, 0.0001], [455, 'CAM_SH03', -0.787014, 0.736, 3e-06, 0.0, 2.28888, 0.0001], [491, 'CAM_SH03', -0.909779, 0.761152, 0.742831, -1e-06, 6.66072, 0.0001], [541, 'CAM_SH04', -0.984026, 0.862858, 1.429789, 1e-06, 16.516722, 0.539437], [601, 'CAM_SH04', -0.98138, 0.871, 1.474971, -2e-06, 34.080643, 1.0], [720, 'CAM_SH04', -0.974205, 0.871, 1.492098, -2e-06, 56.580482, 0.0001]]
+PASS 06 160 palm to stop-disc contacts f296 through f455
+PASS 07 powered sliding doors close at f298 and remain shut
+PASS 08 run, intercept, telescopic arm and platform stop
+PASS 09 four moving shots and key screen projections
+PASS 10 head, stop disc, sole and platform clearance and continuous motion
+PASS 11 four-car train leaves after door closure
+PASS 12 next train display and moving aircraft
+PASS 13 720 numbered RGB16 PNG frames
+VERIFIED CIRRUS
+-- test-short [expected exit code 13]
+RuntimeError: 01 timeline and units
+-- test-format [expected exit code 13]
+RuntimeError: 02 RGB16 and EEVEE settings
+-- test-cut [expected exit code 13]
+RuntimeError: 04 bound cameras vs shotlist
+-- test-grip [expected exit code 13]
+RuntimeError: 06 160 palm to stop-disc contacts f296 through f455
+-- test-door [expected exit code 13]
+RuntimeError: 07 powered sliding doors close at f298 and remain shut
+-- test-train [expected exit code 13]
+RuntimeError: 11 four-car train leaves after door closure
+-- test-board [expected exit code 13]
+RuntimeError: 12 next train display and moving aircraft
+
+FFmpeg 7.1
+python 05_edit/encode.py ffmpeg
+DECODE CIRRUS.mp4 1280 720 30.0 s 11856830
+DECODE SH01_proxy.mp4 640 180 7.5 s 497530
+SHEET SH01 ['0001.png', '0090.png', '0180.png']
+DECODE SH02_proxy.mp4 640 180 7.5 s 462115
+SHEET SH02 ['0181.png', '0270.png', '0360.png']
+DECODE SH03_proxy.mp4 640 180 7.5 s 462785
+SHEET SH03 ['0361.png', '0450.png', '0540.png']
+DECODE SH04_proxy.mp4 640 180 7.5 s 469576
+SHEET SH04 ['0541.png', '0630.png', '0720.png']
+FINISHED

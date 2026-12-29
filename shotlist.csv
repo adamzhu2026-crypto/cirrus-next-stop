@@ -1,0 +1,5 @@
+shot,name,frame_in,frame_out,frames,camera,lens_in_mm,lens_out_mm
+SH01,The warning,1,180,180,CAM_SH01,29,39
+SH02,Running for the open door,181,360,180,CAM_SH02,30.0,34.9
+SH03,The stop signal,361,540,180,CAM_SH03,40.0,37.0
+SH04,Next service,541,720,180,CAM_SH04,38.0,30.0
